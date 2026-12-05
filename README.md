@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Balkes Visual — Website Resmi & CMS Portofolio
 
-## Getting Started
+Website resmi **Balkes Visual** (jasa fotografi, videografi, dan dokumentasi sinematik) yang dibangun secara dinamis, modern, dan SEO-friendly.
 
-First, run the development server:
+## Tech Stack
+- **Framework:** Next.js 16 (App Router, TypeScript)
+- **Styling:** Tailwind CSS v4 + Lucide Icons
+- **CMS & Media Storage:** Sanity CMS (`/studio`) + Sanity Image CDN
+- **SEO:** Dynamic Metadata API, `sitemap.xml`, `robots.txt`, dan Schema `JSON-LD` (`PhotographyBusiness`)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur Halaman & Fitur
+- `/` — Beranda (Hero sinematik, keunggulan, layanan unggulan, portofolio *Editorial Bento Grid*, alur booking 5 langkah, testimoni, dan FAQ)
+- `/layanan` & `/layanan/[slug]` — Katalog kategori layanan beserta rincian paket harga, *deliverables*, dan tombol booking WhatsApp otomatis
+- `/portofolio` — Galeri foto & video dengan filter kategori interaktif dan Lightbox preview
+- `/tentang-kami` — Profil studio, alur kerja tim, area layanan, dan testimoni klien
+- `/booking` — Formulir reservasi & konsultasi gratis yang terformat langsung ke WhatsApp resmi
+- `/studio` — Dashboard **Sanity Studio** untuk mengelola konten, harga paket, dan upload foto/video secara dinamis
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+*(Acuan desain UI/UX lengkap tersedia di [UI_GUIDE.md](./UI_GUIDE.md)).*
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Menjalankan Secara Lokal
 
-To learn more about Next.js, take a look at the following resources:
+1. **Instal dependensi:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Siapkan environment variables:**
+   Salin `.env.example` menjadi `.env.local`, lalu isi nilai Sanity Project ID Anda:
+   ```env
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   NEXT_PUBLIC_SANITY_PROJECT_ID=your_project_id
+   NEXT_PUBLIC_SANITY_DATASET=production
+   NEXT_PUBLIC_SANITY_API_VERSION=2025-01-01
+   ```
+   > Selama konten di Sanity belum diisi/di-Publish, website tetap menampilkan data fallback lokal agar halaman tetap rapi saat preview.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Jalankan server development:**
+   ```bash
+   npm run dev
+   ```
+   Buka `http://localhost:3000` untuk melihat website, dan `http://localhost:3000/studio` untuk membuka CMS.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy ke Production (Vercel / Netlify)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push repository ini ke GitHub (file `.env` dan `.env.local` sudah otomatis di-ignore di `.gitignore`).
+2. Hubungkan repository ke **Vercel** atau **Netlify**, lalu isi **Environment Variables**:
+   - `NEXT_PUBLIC_SANITY_PROJECT_ID`
+   - `NEXT_PUBLIC_SANITY_DATASET=production`
+   - `NEXT_PUBLIC_SITE_URL=https://domain-live-anda.vercel.app` (tanpa `/` di akhir)
+3. Di [sanity.io/manage](https://www.sanity.io/manage) → **API → CORS Origins**, tambahkan URL live Anda dan centang **Allow credentials** agar `/studio` dapat login dan upload aset.
+4. Undang pemilik/admin di tab **Members** pada dashboard Sanity agar dapat mengakses `/studio`.

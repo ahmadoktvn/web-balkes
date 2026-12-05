@@ -1,69 +1,437 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Award,
+  CalendarCheck,
+  Camera,
+  Clock,
+  CreditCard,
+  FolderCheck,
+  MessageSquare,
+  Sparkles,
+  Star,
+  Users,
+} from "lucide-react";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { Navbar } from "@/components/Navbar";
+import { PortfolioGrid } from "@/components/PortfolioGrid";
+import { Reveal } from "@/components/Reveal";
+import { ServiceCard } from "@/components/ServiceCard";
+import {
+  getFaqs,
+  getPortfolioItems,
+  getServices,
+  getSiteSettings,
+  getTestimonials,
+} from "@/lib/data";
 
-export default function Home() {
+const valueProps = [
+  {
+    icon: Sparkles,
+    title: "Kualitas Sinematik",
+    description:
+      "Pencahayaan, komposisi, dan color grading editorial agar setiap frame tampil berkelas.",
+  },
+  {
+    icon: Users,
+    title: "Tim Berpengalaman",
+    description:
+      "Fotografer dan videografer sigap mengarahkan gaya secara natural tanpa terasa kaku.",
+  },
+  {
+    icon: Clock,
+    title: "Proses Terstruktur",
+    description:
+      "Jadwal jelas, komunikasi responsif, dan pengiriman preview cepat sesuai komitmen.",
+  },
+  {
+    icon: Award,
+    title: "Siap Cetak & Digital",
+    description:
+      "File resolusi tinggi siap untuk album cetak, media sosial, maupun kebutuhan komersial.",
+  },
+];
+
+const bookingSteps = [
+  {
+    step: "01",
+    icon: Camera,
+    title: "Pilih Layanan",
+    description:
+      "Tentukan kategori foto atau video beserta paket yang sesuai kebutuhan acara Anda.",
+  },
+  {
+    step: "02",
+    icon: CalendarCheck,
+    title: "Konsultasi & Jadwal",
+    description:
+      "Diskusikan konsep, lokasi, dan cek ketersediaan tanggal bersama tim kami.",
+  },
+  {
+    step: "03",
+    icon: CreditCard,
+    title: "Pembayaran DP",
+    description:
+      "Kunci jadwal pemotretan secara resmi dengan pembayaran uang muka yang transparan.",
+  },
+  {
+    step: "04",
+    icon: Sparkles,
+    title: "Pemotretan & Editing",
+    description:
+      "Eksekusi sesi di hari-H dilanjutkan proses kurasi dan color grading profesional.",
+  },
+  {
+    step: "05",
+    icon: FolderCheck,
+    title: "Pengiriman Hasil",
+    description:
+      "Terima seluruh hasil foto/video resolusi penuh melalui cloud link dan album cetak.",
+  },
+];
+
+export default async function HomePage() {
+  const [settings, services, portfolio, testimonials, faqs] = await Promise.all([
+    getSiteSettings(),
+    getServices(),
+    getPortfolioItems(),
+    getTestimonials(),
+    getFaqs(),
+  ]);
+
+  const featuredPortfolio = portfolio.filter((item) => item.featured).slice(0, 6);
+  const waHref = `https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(
+    "Halo Balkes Visual, saya ingin konsultasi terkait jasa fotografi & videografi."
+  )}`;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <JsonLd settings={settings} />
+      <Navbar
+        brandName={settings.brandName}
+        yearbookPortalUrl={settings.yearbookPortalUrl}
+      />
+
+      <main className="flex-1">
+        {/* 1. Hero Section */}
+        <section className="relative min-h-[88vh] flex items-center pt-24 pb-16 overflow-hidden">
+          <Image
+            src="/images/hero-studio.svg"
+            alt="Latar studio sinematik Balkes Visual"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-canvas"
+          />
+
+          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div className="max-w-3xl space-y-6">
+              <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold">
+                Studio Fotografi &amp; Videografi Profesional
+              </span>
+
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-ink">
+                {settings.tagline}
+              </h1>
+
+              <p className="text-base sm:text-lg leading-relaxed text-ink-secondary max-w-2xl">
+                {settings.description} Melayani {settings.serviceArea}.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <Link
+                  href="/booking"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-canvas hover:bg-gold-hover active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  <span>Konsultasi &amp; Booking</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+
+                <Link
+                  href="/portofolio"
+                  className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white/10 hover:border-white/50 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                >
+                  Lihat Portofolio
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial Camera Metadata & Scroll Indicator */}
+          <div className="absolute bottom-6 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between text-xs text-ink-muted">
+            <span className="hidden sm:inline-block tracking-widest uppercase font-mono">
+              35mm &bull; Cinema &bull; Editorial
+            </span>
+            <div className="flex items-center gap-3 ml-auto">
+              <span className="tracking-widest uppercase text-[11px]">Scroll</span>
+              <span className="relative h-8 w-[1.5px] bg-white/15 overflow-hidden">
+                <span className="animate-scroll-line absolute inset-x-0 top-0 h-4 bg-gold" />
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* 2. Kenapa Balkes Visual */}
+        <section className="py-16 md:py-24 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                Keunggulan Kami
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                Kenapa Memilih Balkes Visual?
+              </h2>
+              <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                Setiap proyek dikerjakan dengan standar visual yang konsisten, komunikasi yang jelas, dan perhatian penuh pada detail.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {valueProps.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.title} delay={idx * 80} className="h-full">
+                    <div className="h-full flex flex-col rounded-2xl border border-white/10 bg-surface p-6 space-y-4 transition-colors hover:border-gold/35">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gold/15 text-gold border border-gold/25">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <h3 className="text-lg font-semibold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Layanan Unggulan */}
+        <section className="py-16 md:py-24 bg-surface/40 border-y border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                  Layanan Kami
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                  Solusi Visual untuk Setiap Kebutuhan
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  Dari momen sakral pernikahan, katalog produk UMKM, hingga dokumentasi buku tahunan sekolah.
+                </p>
+              </div>
+
+              <Link
+                href="/layanan"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-hover transition-colors shrink-0"
+              >
+                <span>Lihat Semua Layanan &amp; Harga</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {services.slice(0, 6).map((service) => (
+                <ServiceCard key={service.id} service={service} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4. Portofolio Pilihan */}
+        <section className="py-16 md:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-2xl space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                  Portofolio
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                  Karya Pilihan Terbaru
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  Klik salah satu karya untuk melihat detail proyek dalam tampilan penuh.
+                </p>
+              </div>
+
+              <Link
+                href="/portofolio"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-gold-hover transition-colors shrink-0"
+              >
+                <span>Jelajahi Galeri Lengkap</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <Reveal>
+              <PortfolioGrid items={featuredPortfolio} bento />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* 5. Cara Booking */}
+        <section className="py-16 md:py-24 bg-surface/40 border-y border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div className="text-center max-w-2xl mx-auto space-y-3">
+              <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                Alur Pemesanan
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                Cara Booking di Balkes Visual
+              </h2>
+              <p className="text-sm sm:text-base text-ink-secondary">
+                Lima langkah sederhana dari konsultasi awal hingga hasil akhir siap Anda nikmati.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+              {bookingSteps.map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Reveal key={item.step} delay={idx * 70} className="h-full">
+                    <div className="h-full flex flex-col rounded-2xl border border-white/10 bg-surface p-5 space-y-3 transition-colors hover:border-gold/35">
+                      <div className="flex items-center justify-between">
+                        <span className="font-display text-2xl font-bold text-gold">
+                          {item.step}
+                        </span>
+                        <Icon className="h-5 w-5 text-ink-secondary" aria-hidden="true" />
+                      </div>
+                      <h3 className="text-base font-semibold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        {item.description}
+                      </p>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <div className="text-center">
+              <Link
+                href="/booking"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-canvas hover:bg-gold-hover transition-colors"
+              >
+                <span>Mulai Booking Sekarang</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. Testimoni & FAQ */}
+        <section className="py-16 md:py-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            {/* Testimoni */}
+            <div className="space-y-10">
+              <div className="max-w-2xl space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                  Testimoni Klien
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                  Apa Kata Mereka Tentang Kami
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {testimonials.slice(0, 3).map((item) => (
+                  <article
+                    key={item.id}
+                    className="h-full flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 space-y-5"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-1 text-gold" aria-label={`Rating ${item.rating} dari 5`}>
+                        {Array.from({ length: item.rating }).map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className="h-4 w-4 fill-current"
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                      <p className="text-sm leading-relaxed text-ink-secondary">
+                        &ldquo;{item.quote}&rdquo;
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-white/10">
+                      <p className="text-sm font-semibold text-ink">
+                        {item.clientName}
+                      </p>
+                      <p className="text-xs text-ink-muted">{item.eventType}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* FAQ */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-4">
+              <div className="lg:col-span-5 space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-widest text-gold">
+                  FAQ
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                  Pertanyaan yang Sering Diajukan
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  Masih ada hal yang ingin ditanyakan mengenai jadwal, lokasi, atau kustomisasi paket? Tim kami siap membantu.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <FaqAccordion items={faqs} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 7. Final CTA Banner */}
+        <section className="py-16 md:py-20 border-t border-white/5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl border border-gold/25 bg-gradient-to-br from-surface via-surface to-gold/10 p-8 sm:p-12 md:p-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+              <div className="max-w-2xl space-y-3">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                  Siap Mengabadikan Momen Berharga Anda?
+                </h2>
+                <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
+                  Konsultasikan konsep, tanggal acara, dan kebutuhan visual Anda bersama tim Balkes Visual secara gratis.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4 shrink-0">
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-canvas hover:bg-gold-hover transition-colors"
+                >
+                  <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                  <span>Chat WhatsApp</span>
+                </a>
+                <Link
+                  href="/booking"
+                  className="inline-flex items-center justify-center rounded-full border border-white/25 px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white/10 transition-colors"
+                >
+                  Isi Form Booking
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
-    </div>
+
+      <Footer settings={settings} />
+    </>
   );
 }

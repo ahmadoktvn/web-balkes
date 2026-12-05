@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="800" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="50%" stop-color="#141418"/>
+      <stop offset="100%" stop-color="#0B0B0D"/>
+    </linearGradient>
+    <radialGradient id="amber" cx="65%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#EAB308" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0B0B0D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#cardGrad)"/>
+  <rect width="800" height="1000" fill="url(#amber)"/>
+  <rect x="64" y="64" width="672" height="872" rx="24" stroke="#EAB308" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="400" cy="440" r="120" stroke="#EAB308" stroke-opacity="0.35" stroke-width="2"/>
+  <circle cx="400" cy="440" r="68" stroke="#F9FAFB" stroke-opacity="0.2" stroke-width="1.5"/>
+</svg>
