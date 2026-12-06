@@ -22,6 +22,7 @@ export default async function LayananPage() {
     <>
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { Footer } from "@/components/Footer";
+import { HeroCameraLens } from "@/components/HeroCameraLens";
 import { JsonLd } from "@/components/JsonLd";
 import { Navbar } from "@/components/Navbar";
 import { PortfolioGrid } from "@/components/PortfolioGrid";
@@ -27,6 +27,25 @@ import {
   getSiteSettings,
   getTestimonials,
 } from "@/lib/data";
+
+import type { SiteSettings } from "@/lib/types";
+
+function renderHeroTagline(settings: SiteSettings) {
+  return settings.taglineRich.map((block, blockIdx) => (
+    <span key={block._key || blockIdx}>
+      {blockIdx > 0 && <br />}
+      {(block.children || []).map((child, childIdx) =>
+        child.marks?.includes("strong") ? (
+          <span key={child._key || childIdx} className="text-gold">
+            {child.text}
+          </span>
+        ) : (
+          <span key={child._key || childIdx}>{child.text}</span>
+        )
+      )}
+    </span>
+  ));
+}
 
 const valueProps = [
   {
@@ -112,54 +131,53 @@ export default async function HomePage() {
       <JsonLd settings={settings} />
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 
       <main className="flex-1">
         {/* 1. Hero Section */}
         <section className="relative min-h-[88vh] flex items-center pt-24 pb-16 overflow-hidden">
-          <Image
-            src="/images/hero-studio.svg"
-            alt="Latar studio sinematik Balkes Visual"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/55 to-canvas"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_45%,rgba(234,179,8,0.12),transparent_55%),linear-gradient(to_bottom,#0B0B0D,#0B0B0D)]"
           />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="max-w-3xl space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold">
-                Studio Fotografi &amp; Videografi Profesional
-              </span>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+              <div className="lg:col-span-6 xl:col-span-7 space-y-6">
+                <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-gold">
+                  Studio Fotografi &amp; Videografi Profesional
+                </span>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-ink">
-                {settings.tagline}
-              </h1>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-ink">
+                  {renderHeroTagline(settings)}
+                </h1>
 
-              <p className="text-base sm:text-lg leading-relaxed text-ink-secondary max-w-2xl">
-                {settings.description} Melayani {settings.serviceArea}.
-              </p>
+                <p className="text-base sm:text-lg leading-relaxed text-ink-secondary max-w-2xl">
+                  {settings.description}
+                </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href="/booking"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-canvas hover:bg-gold-hover active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  <span>Konsultasi &amp; Booking</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <Link
+                    href="/booking"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-sm font-semibold text-canvas hover:bg-gold-hover active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <span>Konsultasi &amp; Booking</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
 
-                <Link
-                  href="/portofolio"
-                  className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white/10 hover:border-white/50 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-                >
-                  Lihat Portofolio
-                </Link>
+                  <Link
+                    href="/portofolio"
+                    className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 px-7 py-3.5 text-sm font-semibold text-ink hover:bg-white/10 hover:border-white/50 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    Lihat Portofolio
+                  </Link>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 xl:col-span-5">
+                <HeroCameraLens />
               </div>
             </div>
           </div>
@@ -167,7 +185,7 @@ export default async function HomePage() {
           {/* Editorial Camera Metadata & Scroll Indicator */}
           <div className="absolute bottom-6 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end justify-between text-xs text-ink-muted">
             <span className="hidden sm:inline-block tracking-widest uppercase font-mono">
-              35mm &bull; Cinema &bull; Editorial
+              18-55mm &bull; Cinema &bull; Editorial
             </span>
             <div className="flex items-center gap-3 ml-auto">
               <span className="tracking-widest uppercase text-[11px]">Scroll</span>
@@ -352,7 +370,11 @@ export default async function HomePage() {
                     className="h-full flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 space-y-5"
                   >
                     <div className="space-y-4">
-                      <div className="flex items-center gap-1 text-gold" aria-label={`Rating ${item.rating} dari 5`}>
+                      <div
+                        role="img"
+                        className="flex items-center gap-1 text-gold"
+                        aria-label={`Rating ${item.rating} dari 5`}
+                      >
                         {Array.from({ length: item.rating }).map((_, idx) => (
                           <Star
                             key={idx}

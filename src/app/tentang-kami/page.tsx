@@ -49,6 +49,7 @@ export default async function TentangKamiPage() {
     <>
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 

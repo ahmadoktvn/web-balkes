@@ -22,7 +22,7 @@ export function Footer({ settings }: FooterProps) {
               {settings.brandName}
               <span className="text-gold">.</span>
             </Link>
-            <p className="text-sm leading-relaxed text-ink-secondary">
+            <p className="text-sm leading-relaxed text-ink-secondary line-clamp-3">
               {settings.description}
             </p>
             <div className="flex items-start gap-2 text-xs text-ink-muted">
@@ -98,7 +98,7 @@ export function Footer({ settings }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={settings.yearbookPortalUrl}
+                  href={settings.yearbookPortalUrl || "/yearbook"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-gold transition-colors"
@@ -116,13 +116,16 @@ export function Footer({ settings }: FooterProps) {
               Hubungi Kami
             </h2>
             <p className="text-sm text-ink-secondary">{settings.operatingHours}</p>
-            <a
-              href={`mailto:${settings.email}`}
-              className="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-gold transition-colors"
-            >
-              <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>{settings.email}</span>
-            </a>
+            {settings.email && (
+              <a
+                href={`mailto:${settings.email}`}
+                aria-label={`Kirim email ke ${settings.email}`}
+                className="inline-flex items-center gap-2 text-sm text-ink-secondary hover:text-gold transition-colors"
+              >
+                <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>{settings.email}</span>
+              </a>
+            )}
 
             <div className="flex items-center gap-3 pt-2">
               <a

@@ -60,6 +60,7 @@ export default async function YearbookPage() {
     <>
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 

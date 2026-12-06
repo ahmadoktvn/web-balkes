@@ -47,6 +47,7 @@ export default async function ServiceDetailPage(props: {
     <>
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 

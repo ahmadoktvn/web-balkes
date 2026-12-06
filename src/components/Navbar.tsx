@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Camera, Menu, X } from "lucide-react";
 
 interface NavbarProps {
   brandName: string;
+  logoUrl?: string;
   yearbookPortalUrl?: string;
 }
 
@@ -18,7 +20,7 @@ const navLinks = [
   { href: "/tentang-kami", label: "Tentang Kami" },
 ];
 
-export function Navbar({ brandName }: NavbarProps) {
+export function Navbar({ brandName, logoUrl }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -32,9 +34,9 @@ export function Navbar({ brandName }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 ${
         scrolled || isOpen
-          ? "bg-canvas/95 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/30"
+          ? "bg-canvas/95 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.65)]"
           : "bg-gradient-to-b from-black/80 to-transparent"
       }`}
     >
@@ -45,8 +47,18 @@ export function Navbar({ brandName }: NavbarProps) {
             href="/"
             className="flex items-center gap-2.5 text-ink hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg px-1"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold/15 text-gold border border-gold/30">
-              <Camera className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gold/15 text-gold border border-gold/30 overflow-hidden">
+              {logoUrl ? (
+                <Image
+                  src={logoUrl}
+                  alt={`Logo ${brandName}`}
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <Camera className="h-5 w-5" aria-hidden="true" />
+              )}
             </span>
             <span className="font-display text-2xl font-bold tracking-wide">
               {brandName}

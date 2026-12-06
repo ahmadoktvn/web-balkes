@@ -1,6 +1,19 @@
+export interface TaglineBlock {
+  _key?: string;
+  _type: "block";
+  children?: Array<{
+    _key?: string;
+    _type?: string;
+    text?: string;
+    marks?: string[];
+  }>;
+}
+
 export interface SiteSettings {
   brandName: string;
-  tagline: string;
+  logoUrl?: string;
+  faviconUrl?: string;
+  taglineRich: TaglineBlock[];
   description: string;
   whatsappNumber: string;
   instagramUrl: string;

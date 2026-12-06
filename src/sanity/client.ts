@@ -18,7 +18,13 @@ export const sanityClient = isSanityConfigured
 
 const builder = sanityClient ? createImageUrlBuilder(sanityClient) : null;
 
-export function urlFor(source: unknown): string {
+export function urlFor(source: unknown, maxWidth = 1400): string {
   if (!builder || !source) return "";
-  return builder.image(source as Parameters<typeof builder.image>[0]).auto("format").url();
+  return builder
+    .image(source as Parameters<typeof builder.image>[0])
+    .width(maxWidth)
+    .fit("max")
+    .quality(82)
+    .auto("format")
+    .url();
 }

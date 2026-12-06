@@ -20,15 +20,32 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   cacheTag("sanity-content", "siteSettings");
   if (!sanityClient) return fallbackSiteSettings;
   try {
-    const data = await sanityClient.fetch<Partial<SiteSettings> | null>(
+    const data = await sanityClient.fetch<
+      (Partial<SiteSettings> & { logo?: unknown; favicon?: unknown }) | null
+    >(
       `*[_type == "siteSettings"][0]{
-        brandName, tagline, description, whatsappNumber,
+        brandName, logo, favicon, taglineRich, description, whatsappNumber,
         instagramUrl, tiktokUrl, yearbookPortalUrl,
         serviceArea, address, operatingHours, email
       }`
     );
     if (!data) return fallbackSiteSettings;
-    return { ...fallbackSiteSettings, ...data };
+    const logoUrl = urlFor(data.logo) || undefined;
+    const faviconUrl = urlFor(data.favicon) || logoUrl;
+    const cleaned = Object.fromEntries(
+      Object.entries(data).filter(([k, v]) => {
+        if (k === "logo" || k === "favicon") return false;
+        return Array.isArray(v)
+          ? v.length > 0
+          : v !== null && v !== undefined && v !== "";
+      })
+    ) as Partial<SiteSettings>;
+    return {
+      ...fallbackSiteSettings,
+      ...cleaned,
+      ...(logoUrl ? { logoUrl } : {}),
+      ...(faviconUrl ? { faviconUrl } : {}),
+    };
   } catch {
     return fallbackSiteSettings;
   }
@@ -96,11 +113,13 @@ export async function getPortfolioItems(): Promise<PortfolioItem[]> {
           _id: string;
           slug: { current: string };
           image?: { alt?: string; asset?: unknown };
+          videoFileUrl?: string;
         }
       >
     >(
       `*[_type == "portfolioItem"] | order(_createdAt desc){
         _id, title, slug, category, mediaType, image, videoUrl,
+        "videoFileUrl": videoFile.asset->url,
         clientName, location, description, featured
       }`
     );
@@ -113,7 +132,7 @@ export async function getPortfolioItems(): Promise<PortfolioItem[]> {
       mediaType: row.mediaType || "photo",
       imageUrl: urlFor(row.image) || "/images/portfolio-wide.svg",
       imageAlt: row.image?.alt || row.title,
-      videoUrl: row.videoUrl,
+      videoUrl: row.videoFileUrl || row.videoUrl,
       clientName: row.clientName,
       location: row.location,
       description: row.description || "",

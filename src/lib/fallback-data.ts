@@ -8,7 +8,16 @@ import type {
 
 export const fallbackSiteSettings: SiteSettings = {
   brandName: "Balkes Visual",
-  tagline: "Abadikan Setiap Momen Berharga dengan Sentuhan Sinematik",
+  taglineRich: [
+    {
+      _type: "block",
+      children: [
+        { _type: "span", text: "Abadikan Setiap Momen ", marks: [] },
+        { _type: "span", text: "Berharga", marks: ["strong"] },
+        { _type: "span", text: " dengan Sentuhan Sinematik", marks: [] },
+      ],
+    },
+  ],
   description:
     "Studio jasa fotografi dan videografi profesional untuk Wedding, Pre-Wedding, Event, Food & Product, Beauty, Family, dan Yearbook sekolah.",
   whatsappNumber: "6288218631220",

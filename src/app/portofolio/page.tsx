@@ -20,6 +20,7 @@ export default async function PortofolioPage() {
     <>
       <Navbar
         brandName={settings.brandName}
+        logoUrl={settings.logoUrl}
         yearbookPortalUrl={settings.yearbookPortalUrl}
       />
 
