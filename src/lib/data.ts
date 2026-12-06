@@ -1,3 +1,4 @@
+import { cacheTag } from "next/cache";
 import { sanityClient, urlFor } from "@/sanity/client";
 import {
   fallbackFaqs,
@@ -16,6 +17,7 @@ import type {
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   "use cache";
+  cacheTag("sanity-content", "siteSettings");
   if (!sanityClient) return fallbackSiteSettings;
   try {
     const data = await sanityClient.fetch<Partial<SiteSettings> | null>(
@@ -34,6 +36,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 export async function getServices(): Promise<Service[]> {
   "use cache";
+  cacheTag("sanity-content", "service");
   if (!sanityClient) return fallbackServices;
   try {
     const rows = await sanityClient.fetch<
@@ -62,7 +65,13 @@ export async function getServices(): Promise<Service[]> {
       coverImage:
         urlFor(row.coverImage) || "/images/card-editorial.svg",
       coverAlt: row.coverImage?.alt || row.title,
-      packages: row.packages || [],
+      packages: (row.packages || []).map((pkg) => ({
+        name: pkg.name || "Paket",
+        priceLabel: pkg.priceLabel || "Hubungi Kami",
+        duration: pkg.duration,
+        isPopular: Boolean(pkg.isPopular),
+        deliverables: pkg.deliverables || [],
+      })),
     }));
   } catch {
     return fallbackServices;
@@ -71,12 +80,14 @@ export async function getServices(): Promise<Service[]> {
 
 export async function getServiceBySlug(slug: string): Promise<Service | null> {
   "use cache";
+  cacheTag("sanity-content", "service");
   const services = await getServices();
   return services.find((s) => s.slug === slug) || null;
 }
 
 export async function getPortfolioItems(): Promise<PortfolioItem[]> {
   "use cache";
+  cacheTag("sanity-content", "portfolioItem");
   if (!sanityClient) return fallbackPortfolio;
   try {
     const rows = await sanityClient.fetch<
@@ -115,6 +126,7 @@ export async function getPortfolioItems(): Promise<PortfolioItem[]> {
 
 export async function getTestimonials(): Promise<Testimonial[]> {
   "use cache";
+  cacheTag("sanity-content", "testimonial");
   if (!sanityClient) return fallbackTestimonials;
   try {
     const rows = await sanityClient.fetch<
@@ -129,6 +141,7 @@ export async function getTestimonials(): Promise<Testimonial[]> {
 
 export async function getFaqs(): Promise<FaqItem[]> {
   "use cache";
+  cacheTag("sanity-content", "faq");
   if (!sanityClient) return fallbackFaqs;
   try {
     const rows = await sanityClient.fetch<

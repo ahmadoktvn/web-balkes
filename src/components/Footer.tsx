@@ -53,6 +53,11 @@ export function Footer({ settings }: FooterProps) {
                 </Link>
               </li>
               <li>
+                <Link href="/yearbook" className="hover:text-gold transition-colors">
+                  Balkes Yearbook
+                </Link>
+              </li>
+              <li>
                 <Link href="/tentang-kami" className="hover:text-gold transition-colors">
                   Tentang Kami
                 </Link>

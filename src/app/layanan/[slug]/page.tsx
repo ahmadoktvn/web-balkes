@@ -114,7 +114,7 @@ export default async function ServiceDetailPage(props: {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.packages.map((pkg) => {
+              {(service.packages || []).map((pkg) => {
                 const waText = encodeURIComponent(
                   `Halo Balkes Visual, saya tertarik dengan layanan ${service.title} (${pkg.name} - ${pkg.priceLabel}). Boleh konsultasi ketersediaan jadwal?`
                 );
@@ -153,7 +153,7 @@ export default async function ServiceDetailPage(props: {
                       </div>
 
                       <ul className="space-y-2.5 pt-3 border-t border-white/10">
-                        {pkg.deliverables.map((item) => (
+                        {(pkg.deliverables || []).map((item) => (
                           <li
                             key={item}
                             className="flex items-start gap-2.5 text-sm text-ink-secondary"

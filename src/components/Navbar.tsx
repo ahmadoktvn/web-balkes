@@ -3,21 +3,22 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Camera, ExternalLink, Menu, X } from "lucide-react";
+import { Camera, Menu, X } from "lucide-react";
 
 interface NavbarProps {
   brandName: string;
-  yearbookPortalUrl: string;
+  yearbookPortalUrl?: string;
 }
 
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/layanan", label: "Layanan" },
   { href: "/portofolio", label: "Portofolio" },
+  { href: "/yearbook", label: "Yearbook" },
   { href: "/tentang-kami", label: "Tentang Kami" },
 ];
 
-export function Navbar({ brandName, yearbookPortalUrl }: NavbarProps) {
+export function Navbar({ brandName }: NavbarProps) {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -85,16 +86,6 @@ export function Navbar({ brandName, yearbookPortalUrl }: NavbarProps) {
                 </Link>
               );
             })}
-
-            <a
-              href={yearbookPortalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-secondary hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded px-1 py-0.5"
-            >
-              Yearbook
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
           </nav>
 
           {/* Desktop CTA */}
@@ -148,15 +139,6 @@ export function Navbar({ brandName, yearbookPortalUrl }: NavbarProps) {
                 </Link>
               );
             })}
-            <a
-              href={yearbookPortalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-ink-secondary hover:bg-surface hover:text-gold transition-colors"
-            >
-              <span>Portal Balkes Yearbook</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
           </nav>
 
           <div className="pt-3 border-t border-white/10">
